@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/card";
 import ListingList from "./ListingList";
 import ListingDetail from "./ListingDetail";
 import ListingForm from "./ListingForm";
@@ -71,8 +72,8 @@ function ListingsPage() {
   }
 
   return (
-    <>
-      <p className="text-3xl font-bold">hi</p>
+    <main className="mx-auto max-w-5xl space-y-8 p-6">
+      <h1 className="text-3xl font-bold">Snuffelmarkt</h1>
       {selected && (
         <ListingDetail
           key={selected.id}
@@ -81,9 +82,19 @@ function ListingsPage() {
           onDelete={handleDelete}
         />
       )}
-      <ListingList listings={listings} onSelect={handleSelect} />
-      <ListingForm onSubmit={handleCreate} submitLabel="Submit" resetOnSuccess />
-    </>
+      <section className="space-y-4">
+        <h2 className="text-xl font-semibold">Listings</h2>
+        <ListingList listings={listings} onSelect={handleSelect} />
+      </section>
+      <Card>
+        <CardHeader>
+          <CardTitle>New listing</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ListingForm onSubmit={handleCreate} submitLabel="Submit" resetOnSuccess />
+        </CardContent>
+      </Card>
+    </main>
   );
 }
 
