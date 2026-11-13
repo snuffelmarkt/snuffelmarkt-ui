@@ -34,13 +34,14 @@ e2e:
   image:
     name: cypress/included:16.2.1
     entrypoint: [""]
+  timeout: 15 minutes
   variables:
     CYPRESS_INSTALL_BINARY: "0"
   script:
     - npm ci
-    - npx vite preview --port 5173 --strictPort &
-    - until node -e "fetch('http://localhost:5173').then(() => process.exit(0)).catch(() => process.exit(1))"; do sleep 1; done
-    - npx cypress run --browser chrome
+    - npx vite preview --host 127.0.0.1 --port 5173 --strictPort &
+    - timeout 60 sh -c 'until node -e "fetch(\"http://127.0.0.1:5173\").then(() => process.exit(0)).catch(() => process.exit(1))"; do sleep 1; done'
+    - npx cypress run --browser chrome --config baseUrl=http://127.0.0.1:5173
   artifacts:
     when: on_failure
     paths:
