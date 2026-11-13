@@ -4,13 +4,15 @@ import ListingList from "./ListingList";
 import ListingDetail from "./ListingDetail";
 import ListingForm from "./ListingForm";
 
+const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
+
 function ListingsPage() {
   const [listings, setListings] = useState([]);
   const [selected, setSelected] = useState(null);
 
   useEffect(() => {
     async function fetchData() {
-      const res = await fetch("http://localhost:8080/listings");
+      const res = await fetch(`${API_URL}/listings`);
       const data = await res.json();
       setListings(data);
     }
@@ -18,12 +20,12 @@ function ListingsPage() {
   }, []);
 
   async function handleSelect(id) {
-    const data = await (await fetch(`http://localhost:8080/listings/${id}`)).json();
+    const data = await (await fetch(`${API_URL}/listings/${id}`)).json();
     setSelected(data);
   }
 
   async function handleCreate(values) {
-    const res = await fetch("http://localhost:8080/listings", {
+    const res = await fetch(`${API_URL}/listings`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(values),
@@ -40,7 +42,7 @@ function ListingsPage() {
   }
 
   async function handleUpdate(values) {
-    const res = await fetch(`http://localhost:8080/listings/${selected.id}`, {
+    const res = await fetch(`${API_URL}/listings/${selected.id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(values),
@@ -58,7 +60,7 @@ function ListingsPage() {
   }
 
   async function handleDelete() {
-    const res = await fetch(`http://localhost:8080/listings/${selected.id}`, {
+    const res = await fetch(`${API_URL}/listings/${selected.id}`, {
       method: "DELETE",
     });
 
