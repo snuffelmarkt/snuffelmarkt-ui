@@ -1,0 +1,18 @@
+[
+  {
+    "id": "6f1c2a3e-1b2c-4d5e-8f90-1a2b3c4d5e6f",
+    "title": "Gazelle stadsfiets",
+    "description": "Degelijke damesfiets, 7 versnellingen, nieuwe banden.",
+    "price": 185.0,
+    "status": "ACTIVE",
+    "createdAt": "2026-11-12T10:00:00Z"
+  },
+  {
+    "id": "7a2d3b4f-2c3d-4e5f-9a01-2b3c4d5e6f70",
+    "title": "IKEA Billy boekenkast",
+    "description": "Wit, 80x202 cm. Zelf ophalen in Eindhoven.",
+    "price": 25.0,
+    "status": "ACTIVE",
+    "createdAt": "2026-11-11T10:00:00Z"
+  }
+]
