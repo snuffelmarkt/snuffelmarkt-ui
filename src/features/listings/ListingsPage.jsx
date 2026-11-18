@@ -4,7 +4,7 @@ import ListingList from "./ListingList";
 import ListingDetail from "./ListingDetail";
 import ListingForm from "./ListingForm";
 
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
+const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080/api";
 
 function ListingsPage() {
   const [listings, setListings] = useState([]);
