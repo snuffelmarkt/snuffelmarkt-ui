@@ -1,11 +1,5 @@
 import { Button } from "../../components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "../../components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../components/ui/card";
 import ListingForm from "./ListingForm";
 
 function ListingDetail({ listing, onUpdate, onDelete }) {

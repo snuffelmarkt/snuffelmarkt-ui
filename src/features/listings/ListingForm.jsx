@@ -6,13 +6,7 @@ import { Textarea } from "../../components/ui/textarea";
 
 const EMPTY_LISTING = { title: "", description: "", price: "" };
 
-function ListingForm({
-  initialValues = EMPTY_LISTING,
-  onSubmit,
-  submitLabel,
-  resetOnSuccess = false,
-  children,
-}) {
+function ListingForm({ initialValues = EMPTY_LISTING, onSubmit, submitLabel, resetOnSuccess = false, children }) {
   const [form, setForm] = useState(initialValues);
   const id = useId();
 
@@ -34,12 +28,7 @@ function ListingForm({
       </div>
       <div className="space-y-2">
         <Label htmlFor={`${id}-description`}>Description</Label>
-        <Textarea
-          id={`${id}-description`}
-          name="description"
-          value={form.description}
-          onChange={handleChange}
-        />
+        <Textarea id={`${id}-description`} name="description" value={form.description} onChange={handleChange} />
       </div>
       <div className="space-y-2">
         <Label htmlFor={`${id}-price`}>Price (€)</Label>
